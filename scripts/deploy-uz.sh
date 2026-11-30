@@ -267,11 +267,54 @@ ReadWritePaths=${REMOTE_DIR}/.next/standalone/.next/cache
 WantedBy=multi-user.target
 UNIT
 
+# The illustration worker.
+#
+# Generation is a queue, not a request: the web process only writes a job row
+# and returns. Something has to drain that queue, and nothing did — covers
+# would have sat at "queued" forever with the site reporting no error at all,
+# because from its side the job was accepted. It polls an empty queue harmlessly
+# while no provider key is configured, and starts working the moment one is.
+cat > "/etc/systemd/system/${SERVICE}-worker.service" <<UNIT
+[Unit]
+Description=Kapibara illustration worker (Uzbekistan)
+After=network.target ${SERVICE}.service
+
+[Service]
+Type=simple
+User=${APP_USER}
+Group=${APP_USER}
+# The repository tree, not the standalone bundle: the worker is a script run
+# through tsx, and both live here.
+WorkingDirectory=${REMOTE_DIR}
+EnvironmentFile=${REMOTE_DIR}/.env
+Environment=NODE_ENV=production
+ExecStart=$(command -v npx) tsx scripts/worker.ts
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+# Generated pages are written here, beside the uploads they are made from.
+ReadWritePaths=${DATA_DIR}
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
 systemctl daemon-reload
 systemctl enable "${SERVICE}" >/dev/null 2>&1 || true
 systemctl restart "${SERVICE}"
+systemctl enable "${SERVICE}-worker" >/dev/null 2>&1 || true
+systemctl restart "${SERVICE}-worker"
 sleep 3
 systemctl is-active --quiet "${SERVICE}" && echo "${SERVICE} is running on 127.0.0.1:${APP_PORT}"
+if systemctl is-active --quiet "${SERVICE}-worker"; then
+  echo "${SERVICE}-worker is running"
+else
+  echo "WARNING: ${SERVICE}-worker is not running — covers will queue and never render" >&2
+  journalctl -u "${SERVICE}-worker" -n 10 --no-pager >&2 || true
+fi
 REMOTE
 
 # ── Redirect sanity, through nginx ───────────────────────────────────────────
