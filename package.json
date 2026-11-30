@@ -16,7 +16,7 @@
     "postinstall": "prisma generate",
     "typecheck": "tsc --noEmit",
     "db:local": "node scripts/dev/pglite-server.mjs",
-    "worker": "tsx scripts/worker.ts",
+    "worker": "tsx --conditions=react-server scripts/worker.ts",
     "test": "tsx --conditions=react-server --import ./tests/setup.ts --test --test-concurrency=1 tests/*.test.ts",
     "check:secrets": "node scripts/check-client-secrets.mjs",
     "verify": "npm run typecheck && npm run lint && npm run build && npm run check:secrets && npm test"

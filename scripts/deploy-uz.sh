@@ -288,7 +288,11 @@ Group=${APP_USER}
 WorkingDirectory=${REMOTE_DIR}
 EnvironmentFile=${REMOTE_DIR}/.env
 Environment=NODE_ENV=production
-ExecStart=$(command -v npx) tsx scripts/worker.ts
+# --conditions=react-server is not optional. The worker reaches into the same
+# modules the server components use, and those import "server-only", which
+# throws on sight unless that export condition is active. Without it the unit
+# dies on the first line of the first import, restarts, and dies again.
+ExecStart=$(command -v npx) tsx --conditions=react-server scripts/worker.ts
 Restart=always
 RestartSec=10
 NoNewPrivileges=true
