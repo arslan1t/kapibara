@@ -17,7 +17,7 @@ const BOOK_PRICE = 9990;
  * converted rouble price: the two markets are priced independently, and a
  * book with no price here is not buyable at all, whatever its status says.
  */
-const BOOK_PRICE_UZS = 500_000;
+const BOOK_PRICE_UZS = 800_000;
 const PAGE_COUNT = 40;
 
 /** The six supplied photographs, in the order they appear in the gallery. */
