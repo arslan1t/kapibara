@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/i18n/navigation";
+import Logo from "@/components/shared/Logo";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 
 export default function AuthLayout({
@@ -17,15 +18,10 @@ export default function AuthLayout({
           className="group mb-8 inline-block"
           aria-label={t.header.logoAria}
         >
-          {/* The mark already contains the wordmark, so it stands alone here. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/capybara-logo.svg"
-            alt={t.common.brand}
-            draggable={false}
-            width={493}
-            height={462}
-            className="h-20 w-auto select-none object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+          <Logo
+            className="transition-transform duration-300 group-hover:scale-[1.04]"
+            markClassName="h-20 w-auto select-none"
+            wordmarkClassName="select-none text-4xl text-brown-dark"
           />
         </Link>
         <div className="w-full max-w-md">{children}</div>

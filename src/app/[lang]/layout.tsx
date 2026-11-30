@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Nunito_Sans } from "next/font/google";
+import { Caveat_Brush, Nunito, Nunito_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import "@/lib/storage-polyfill";
 import { LOCALE_CONFIG } from "@/i18n/config";
@@ -29,6 +29,17 @@ const nunitoSans = Nunito_Sans({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// The brush face the logo's wordmark was drawn in. The supplied SVG named it
+// without embedding it, so browsers substituted a default face and clipped the
+// word; loaded here it is downloaded with the page like any other asset and
+// renders as drawn. Latin only — the wordmark is the one place it is used.
+const caveatBrush = Caveat_Brush({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-wordmark",
   display: "swap",
 });
 
@@ -121,7 +132,7 @@ export default async function RootLayout({
   return (
     <html
       lang={LOCALE_CONFIG[locale].htmlLang}
-      className={`${nunitoSans.variable} ${nunito.variable}`}
+      className={`${nunitoSans.variable} ${nunito.variable} ${caveatBrush.variable}`}
     >
       <body>
         <DictionaryProvider dictionary={dictionary}>

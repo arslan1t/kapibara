@@ -68,6 +68,8 @@ const config: Config = {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         display: ["var(--font-display)", "system-ui", "sans-serif"],
+        // The logo's wordmark, and nothing else.
+        wordmark: ["var(--font-wordmark)", "var(--font-display)", "cursive"],
       },
       borderRadius: {
         "2xl": "1rem",

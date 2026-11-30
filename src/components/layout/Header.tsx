@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "@/i18n/navigation";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ShoppingBag, User, Menu, X } from "lucide-react";
 import { useCartStore } from "@/store/cart";
 import { useDictionary } from "@/i18n/DictionaryProvider";
 import { fill } from "@/i18n/format";
+import Logo from "@/components/shared/Logo";
 import RegionSwitcher from "@/components/layout/RegionSwitcher";
 import { logout } from "@/app/actions/auth";
 import UserMenu from "@/components/layout/UserMenu";
@@ -67,21 +67,10 @@ export default function Header({ user }: HeaderProps) {
             className="shrink-0 transition-transform duration-300 hover:scale-[1.04]"
             aria-label={t.header.logoAria}
           >
-            {/* Intrinsic size matches the viewBox (493×462) so the browser
-                reserves the correct aspect ratio and never squeezes the mark.
-
-                The supplied SVG carried a wordmark set in Caveat Brush, a font
-                it did not embed — browsers substituted a default face, which
-                overflowed the viewBox and clipped mid-word. The lettering was
-                removed rather than shipped broken; the mark alone carries the
-                brand, as it did before. */}
-            <Image
-              src="/capybara-logo.svg"
-              alt={t.common.brand}
-              width={493}
-              height={462}
+            <Logo
               priority
-              className="h-12 w-auto object-contain sm:h-14"
+              markClassName="h-12 w-auto sm:h-14"
+              wordmarkClassName="text-3xl text-brown-dark sm:text-4xl"
             />
           </Link>
 

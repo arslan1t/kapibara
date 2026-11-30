@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Instagram, Send } from "lucide-react";
 import Link from "@/i18n/navigation";
+import Logo from "@/components/shared/Logo";
 import { sellerFor } from "@/lib/legal";
 import { legalFor } from "@/lib/legal-docs";
 import CookieSettingsLink from "@/components/legal/CookieSettingsLink";
@@ -73,12 +73,9 @@ export default async function Footer({ locale }: { locale: Locale }) {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="inline-block" aria-label={t.header.logoAria}>
-              <Image
-                src="/capybara-logo.svg"
-                alt={t.common.brand}
-                width={493}
-                height={462}
-                className="h-20 w-auto object-contain brightness-110"
+              <Logo
+                markClassName="h-20 w-auto brightness-110"
+                wordmarkClassName="text-4xl text-cream-100"
               />
             </Link>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream-300/85">
