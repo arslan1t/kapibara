@@ -145,9 +145,19 @@ export default async function Footer({ locale }: { locale: Locale }) {
                   0+
                 </span>
               </p>
+              {/* The registration number identifies the business and belongs
+                  here. A tax number that is really the seller's personal
+                  identification number does not: it would sit on every page
+                  of the site for every crawler to collect, and the buyer
+                  checks the registration, not the person. The documents that
+                  have to identify the seller still carry both. */}
               <p className="mt-1">
-                {legalLabels.taxId} {seller.taxId} · {legalLabels.registrationId}{" "}
-                {seller.registrationId}
+                {!seller.taxIdIsPersonal && (
+                  <>
+                    {legalLabels.taxId} {seller.taxId} ·{" "}
+                  </>
+                )}
+                {legalLabels.registrationId} {seller.registrationId}
               </p>
               <p className="mt-1">{seller.address}</p>
               <p className="mt-1">

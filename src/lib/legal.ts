@@ -28,6 +28,20 @@ export interface Seller {
    */
   taxId: string;
   taxIdLabel: string;
+  /**
+   * True when `taxId` identifies the person rather than the business.
+   *
+   * A Russian ИП's ИНН is a business number, published in the state register
+   * and quoted on every invoice — printing it costs nothing. An Uzbek
+   * self-employed person has no such number: the register knows them by their
+   * ПИНФЛ, which is the number on their passport record and the key to their
+   * government services. The law may require it inside the documents that
+   * identify the seller; repeating it in the footer of all ninety pages, where
+   * every crawler collects it, is exposure with no one served by it.
+   *
+   * The footer omits it when this is set. The documents still carry it.
+   */
+  taxIdIsPersonal: boolean;
   /** State registration number, with the label that country uses for it. */
   registrationId: string;
   registrationIdLabel: string;
@@ -71,6 +85,8 @@ export const SELLERS: Record<Region, Seller> = {
 
     taxId: "504211606360",
     taxIdLabel: "ИНН",
+    // A business number, public in the ЕГРИП register.
+    taxIdIsPersonal: false,
     registrationId: "325774600675334",
     registrationIdLabel: "ОГРНИП",
     registeredOn: "07.10.2025",
@@ -101,6 +117,8 @@ export const SELLERS: Record<Region, Seller> = {
 
     taxId: "50801066570024",
     taxIdLabel: "ПИНФЛ",
+    // A citizen's personal number, not a company's. Kept out of the footer.
+    taxIdIsPersonal: true,
     registrationId: "0014908986",
     registrationIdLabel: "Справка о самозанятости №",
     registeredOn: "10.11.2026",
