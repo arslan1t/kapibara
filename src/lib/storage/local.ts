@@ -3,6 +3,15 @@ import "server-only";
 import { mkdir, writeFile, readFile, unlink } from "node:fs/promises";
 import path from "node:path";
 import type { Bucket, StorageDriver, StoredObject } from "./types";
+import { signUploadUrl } from "./signing";
+
+/** Absolute origin of this deployment, for links a third party must fetch. */
+function siteUrl(): string {
+  return (process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://127.0.0.1:3000").replace(
+    /\/$/,
+    ""
+  );
+}
 
 /**
  * Local filesystem storage.
@@ -125,11 +134,16 @@ export const localDriver: StorageDriver = {
     }
   },
 
-  async signedUrl() {
-    // There is no way to sign a filesystem path. Callers fall back to streaming
-    // through the authenticated route, which is the behaviour this driver had
-    // before signed URLs existed.
-    return null;
+  async signedUrl(bucket, key, ttlSeconds) {
+    // A filesystem path cannot be signed, but a route serving that file can.
+    // Returning null here meant any caller that needs a URL rather than a
+    // stream — the illustration provider, which fetches both images from its
+    // own machines with no session to present — could never be served at all.
+    //
+    // Public objects already have a plain URL and need no token.
+    if (bucket !== "private") return null;
+
+    return signUploadUrl(key, ttlSeconds, siteUrl());
   },
 
   publicUrl(key) {
