@@ -75,6 +75,12 @@ const ACCEPTED_RESULT_TYPES = new Set(["image/png", "image/jpeg", "image/webp"])
  *     happens to share a hair colour.
  *   • Clothing taken approximately from the photograph. A parent recognises
  *     their own child partly by what they are wearing.
+ *   • The scene's light applied to the new character. Preserving the cover's
+ *     lighting is not the same instruction as lighting the child by it: told
+ *     only to leave the lighting alone, the model returns a correctly drawn
+ *     child who is evenly lit and reads as a sticker on the page. Naming the
+ *     rim light, the bounced colour and the contact shadow is what puts them
+ *     in the scene.
  */
 const COMPOSITION_PROMPT = `Img 1 is a finished children's book cover. Img 2 is a photograph of a real child.
 
@@ -87,6 +93,8 @@ CLOTHING: dress the character in an outfit that approximately matches what the c
 Keep completely unchanged, exactly as they appear in Img 1: all title text and lettering, including its typefaces, colours, sizes and positions; every other character, animal, creature, vehicle or object in the scene; the entire background and every element in it; the lighting, shadows, reflections and colour grading; the camera angle, framing and composition; and the child's pose, gesture, scale and position within the frame.
 
 The character must stay entirely in the book's own illustration style — whatever that style is in Img 1, whether 3D animation or watercolour — matching its rendering, line quality, level of stylisation, eye treatment and shading exactly as the original character was drawn. Do NOT make the character photorealistic. Do NOT paste or blend the photograph into the artwork.
+
+LIGHT THE CHARACTER WITH THE SCENE. The redrawn child must physically belong in Img 1, not sit on top of it: take the light direction, colour temperature and intensity from the scene and apply them to the face, hair and clothing; carry the same rim light along the hair and shoulders that the original character had; let the colours around them bounce back onto skin and fabric, the way grass throws green and a sunset throws warm orange; and cast the same soft contact shadow onto whatever they are standing on, from the same direction as every other shadow in the frame. Skin stays clean and healthy as children's-book skin is drawn — no blemishes, no redness — while keeping the child's own complexion and any freckles.
 
 Output the full cover at the same crop and aspect ratio as Img 1, with no added border, frame, mockup, spine or drop shadow.`;
 
