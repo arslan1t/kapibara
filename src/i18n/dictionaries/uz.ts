@@ -556,7 +556,7 @@ export const uz: Dictionary = {
     paymentPending:
       "Toʻlov hali kelib tushmadi. Agar uni bekor qilgan boʻlsangiz, biz bilan bogʻlaning — buyurtmani toʻlashga yordam beramiz.",
     paymentManual:
-      "Toʻlov buyurtma tasdiqlangandan soʻng — telefon orqali siz bilan bogʻlanamiz.",
+      "Toʻlov buyurtma tasdiqlangandan soʻng — siz bilan bogʻlanib, kelishib olamiz.",
     nextHeading: "Keyin nima boʻladi",
     nextBody:
       "Buyurtmani tasdiqlaymiz, ism va fotosuratni rasmlarga qoʻshamiz va kitobni chop etishga yuboramiz. Holatni shaxsiy kabinetda koʻrish mumkin.",
@@ -882,7 +882,7 @@ export const uz: Dictionary = {
     paymentPaid: "Toʻlov qabul qilindi.",
     paymentOnlinePending: "Toʻlov kelib tushishi bilan alohida xat yuboramiz.",
     paymentManual:
-      "Toʻlov — buyurtma tasdiqlangandan soʻng. Telefon orqali siz bilan bogʻlanamiz.",
+      "Toʻlov — buyurtma tasdiqlangandan soʻng. Siz bilan bogʻlanib, kelishib olamiz.",
   },
 
   statusExplanation: {
