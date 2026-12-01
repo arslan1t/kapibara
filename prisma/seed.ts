@@ -20,15 +20,43 @@ const BOOK_PRICE = 9990;
 const BOOK_PRICE_UZS = 800_000;
 const PAGE_COUNT = 40;
 
-/** The six supplied photographs, in the order they appear in the gallery. */
-const galleryImages = [
-  { file: "boy-1.jpg", alt: "Книга «Приключения Мальчика и Колёсика» — обложка с именем ребёнка" },
-  { file: "girl-1.jpg", alt: "Версия книги для девочки — обложка с именем ребёнка" },
-  { file: "boy-2.jpg", alt: "Разворот книги: мальчик и Колёсик в волшебном лесу" },
-  { file: "girl-2.jpg", alt: "Разворот книги: девочка и Колёсик в волшебном лесу" },
-  { file: "boy-3.jpg", alt: "Напечатанная книга для мальчика — качество печати и переплёта" },
-  { file: "girl-3.jpg", alt: "Напечатанная книга для девочки — качество печати и переплёта" },
-];
+/**
+ * Photographs of the printed book, per edition.
+ *
+ * Every picture here is shown on a product page, so a boy's book must not
+ * carry a photograph of the girl's edition: the cover in it reads "Приключения
+ * Лизы", which is a different book from the one being bought.
+ *
+ * boy-2.jpg and girl-2.jpg were the same file byte for byte — the patterned
+ * board, which has no child on it at all — so the gallery showed the same
+ * photograph twice in a row. One copy is kept and shared by both editions.
+ */
+const GALLERY = {
+  boy: [
+    { file: "boy-1.jpg", alt: "Обложка книги для мальчика — с именем ребёнка" },
+    { file: "boy-3.jpg", alt: "Разворот книги: мальчик и Колёсик в волшебном лесу" },
+    { file: "boy-2.jpg", alt: "Сторонка переплёта с узором из машинок" },
+  ],
+  girl: [
+    { file: "girl-1.jpg", alt: "Обложка книги для девочки — с именем ребёнка" },
+    { file: "girl-3.jpg", alt: "Разворот книги: Колёсик и городок в волшебном лесу" },
+    { file: "boy-2.jpg", alt: "Сторонка переплёта с узором из машинок" },
+  ],
+} as const;
+
+/** Replaces a product's gallery wholesale, so re-seeding cannot accumulate. */
+async function setGallery(productId: string, images: readonly { file: string; alt: string }[]) {
+  await db.productImage.deleteMany({ where: { productId } });
+  await db.productImage.createMany({
+    data: images.map((img, i) => ({
+      productId,
+      url: `/images/gallery/${img.file}`,
+      alt: img.alt,
+      sortOrder: i,
+      isPrimary: i === 0,
+    })),
+  });
+}
 
 
 /**
@@ -401,20 +429,10 @@ async function main() {
     },
   });
 
-  // Replace the gallery wholesale so re-seeding cannot accumulate duplicates.
-  await db.productImage.deleteMany({ where: { productId: boy.id } });
-  await db.productImage.createMany({
-    data: galleryImages.map((img, i) => ({
-      productId: boy.id,
-      url: `/images/gallery/${img.file}`,
-      alt: img.alt,
-      sortOrder: i,
-      isPrimary: i === 0,
-    })),
-  });
+  await setGallery(boy.id, GALLERY.boy);
 
   // ── The girl's edition: real, but not yet released ──
-  await db.product.upsert({
+  const girl = await db.product.upsert({
     where: { slug: "priklyucheniya-devochki-i-kolesika" },
     update: {
       price: BOOK_PRICE,
@@ -448,6 +466,8 @@ async function main() {
       personalizationEnabled: true,
     },
   });
+
+  await setGallery(girl.id, GALLERY.girl);
 
   // ── Вторая серия: «Огонёк» ──
   await db.product.upsert({
@@ -580,7 +600,7 @@ async function main() {
   const products = await db.product.count();
   const translations = await db.productTranslation.count();
   console.log(
-    `✔ Каталог: ${products} книг (${translations} на узбекском), галерея: ${galleryImages.length} изображений`
+    `✔ Каталог: ${products} книг (${translations} на узбекском), галерея: ${GALLERY.boy.length + GALLERY.girl.length} фотографий`
   );
 }
 

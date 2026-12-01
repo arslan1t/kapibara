@@ -9,6 +9,7 @@ import { type LangParams } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionary";
 import { fill } from "@/i18n/format";
 import { localeFromSegment } from "@/i18n/market";
+import { cn } from "@/lib/utils";
 
 export async function generateMetadata({
   params,
@@ -59,17 +60,27 @@ export default async function AboutPage({
           </Reveal>
 
           <Reveal delay={140} className="mx-auto mt-14 max-w-3xl">
-            <div className="flex items-center justify-center">
+            {/* Two books side by side, tilted away from each other and pivoted
+                on their bottom edge so both still stand on the same line. They
+                used to overlap by half a thumb, which hid the right-hand third
+                of the first cover — its title among it — and put one book's
+                face across the other's fore edge, exactly where the drawn
+                binding is. Tilting around the centre on top of that left the
+                pair reading as crooked rather than as a pair. */}
+            <div className="flex items-end justify-center gap-5 sm:gap-8">
               {stack.map((book, i) => (
                 <div
                   key={book.id}
-                  className={
-                    i === 0
-                      ? "w-[46%] -rotate-3"
-                      : "relative z-10 -ml-8 w-[46%] rotate-3"
-                  }
+                  className={cn(
+                    "w-[42%] origin-bottom",
+                    i === 0 ? "-rotate-2" : "rotate-2"
+                  )}
                 >
-                  <BookCover book={book} size="sm" />
+                  {/* Rendered around 370px wide here, so "sm" (a 180px hint)
+                      had the browser upscale one cover from a 192px file while
+                      the other happened to be fetched large elsewhere on the
+                      page — one sharp book beside one soft one. */}
+                  <BookCover book={book} size="md" />
                 </div>
               ))}
             </div>
