@@ -32,11 +32,26 @@ export default function CheckoutForm({
   );
   const t = useDictionary();
   const locale = useLocale();
-  const { region } = LOCALE_CONFIG[locale];
+  const { region, language } = LOCALE_CONFIG[locale];
   const { phone: phoneRules, deliveryMethods } = REGION_CONFIG[region];
   // Six digits in Russia, six in Uzbekistan too, but the ranges differ enough
   // that a Moscow example in a Tashkent form just looks like a mistake.
   const postalExample = region === "UZ" ? "100000" : "101000";
+
+  // The same mistake, in the three fields above it. A dictionary belongs to a
+  // language; an address example belongs to a country, and the Russian one is
+  // shared with the Russian storefront. So the Uzbek site read in Russian —
+  // which is most of its traffic — asked a customer in Tashkent to copy a name
+  // and a street from Moscow. The Uzbek dictionary already names Tashkent, so
+  // only this combination needs saying.
+  const russianInUzbekistan = region === "UZ" && language === "ru";
+  const example = {
+    fullName: russianInUzbekistan ? "Азиз Каримов" : t.checkout.fullNamePlaceholder,
+    city: russianInUzbekistan ? "Ташкент" : t.checkout.cityPlaceholder,
+    street: russianInUzbekistan
+      ? "ул. Амира Темура, д. 10"
+      : t.checkout.streetPlaceholder,
+  };
 
   const router = useRouter();
   const items = useCartStore((s) => s.items);
@@ -90,6 +105,7 @@ export default function CheckoutForm({
       customerName: data.fullName,
       customerEmail: data.email,
       customerPhone: data.phone,
+      customerTelegram: data.telegram,
       locale,
       paymentProvider: provider,
       // Courier everywhere it is offered; the region config is the authority
@@ -158,7 +174,7 @@ export default function CheckoutForm({
                 <div className="mt-6 grid gap-5 sm:grid-cols-2">
                   <Input
                     label={t.checkout.fullName}
-                    placeholder={t.checkout.fullNamePlaceholder}
+                    placeholder={example.fullName}
                     autoComplete="name"
                     error={errors.fullName?.message}
                     {...register("fullName", { required: t.checkout.required })}
@@ -189,9 +205,30 @@ export default function CheckoutForm({
                       })}
                     />
                   </div>
+                  <div className="sm:col-span-2">
+                    {/* Optional on purpose. Payment on confirmation is agreed
+                        over a messenger here, so this is the channel the shop
+                        actually wants — but a customer without Telegram must
+                        still be able to order, and the telephone above is
+                        already required. The @ is stripped on the server, so
+                        it does not matter whether they type it. */}
+                    <Input
+                      label={t.checkout.telegram}
+                      placeholder="@username"
+                      autoComplete="off"
+                      hint={t.checkout.telegramHint}
+                      error={errors.telegram?.message}
+                      {...register("telegram", {
+                        pattern: {
+                          value: /^@?[A-Za-z0-9_]{5,32}$/,
+                          message: t.checkout.telegramInvalid,
+                        },
+                      })}
+                    />
+                  </div>
                   <Input
                     label={t.checkout.city}
-                    placeholder={t.checkout.cityPlaceholder}
+                    placeholder={example.city}
                     autoComplete="address-level2"
                     error={errors.city?.message}
                     {...register("city", { required: t.checkout.required })}
@@ -207,7 +244,7 @@ export default function CheckoutForm({
                   <div className="sm:col-span-2">
                     <Input
                       label={t.checkout.street}
-                      placeholder={t.checkout.streetPlaceholder}
+                      placeholder={example.street}
                       autoComplete="street-address"
                       error={errors.street?.message}
                       {...register("street", { required: t.checkout.required })}

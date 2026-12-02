@@ -143,6 +143,14 @@ export interface DeliveryAddress {
   phone: string;
   /** Where the order confirmation is sent. */
   email: string;
+  /**
+   * Telegram username, with or without the @ — the server strips it.
+   *
+   * Optional: it is the channel payment is actually agreed over here, but the
+   * telephone number above is already required, so a customer who does not use
+   * Telegram is still reachable and still able to order.
+   */
+  telegram?: string;
   city: string;
   street: string;
   apartment?: string;

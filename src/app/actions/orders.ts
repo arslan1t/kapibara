@@ -56,6 +56,8 @@ export type CreateOrderInput = {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  /** Telegram username, with or without the @. Optional. */
+  customerTelegram?: string;
   deliveryMethod: string;
   deliveryAddress: string;
   customerComment?: string;
@@ -167,6 +169,14 @@ export async function createOrder(
   const customerName = input.customerName?.trim() ?? "";
   const customerEmail = input.customerEmail?.trim().toLowerCase() ?? "";
   const customerPhone = input.customerPhone?.trim() ?? "";
+  // Stored without the @, however the customer typed it, so the back office
+  // never has to guess which form it is in. Anything that is not a username
+  // is dropped rather than refused: it is an optional convenience, and
+  // failing an order over it would be absurd.
+  const telegramRaw = input.customerTelegram?.trim().replace(/^@+/, "") ?? "";
+  const customerTelegram = /^[A-Za-z0-9_]{5,32}$/.test(telegramRaw)
+    ? telegramRaw
+    : null;
   const deliveryAddress = input.deliveryAddress?.trim() ?? "";
 
   if (customerName.length < 2) return { ok: false, error: t.errors.recipientName };
@@ -316,6 +326,7 @@ export async function createOrder(
         customerEmail,
         customerName,
         customerPhone,
+        customerTelegram,
         region,
         currency,
         locale,

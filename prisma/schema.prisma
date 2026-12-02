@@ -248,6 +248,11 @@ model Order {
   customerEmail String
   customerName  String
   customerPhone String
+  /// Telegram username, without the @. Optional: payment on confirmation is
+  /// settled over a messenger in Uzbekistan, and the shop needs somewhere to
+  /// write; a customer who does not use Telegram still gets a telephone call,
+  /// which is why this does not block an order.
+  customerTelegram String?
 
   /// Which storefront took the order. Decides the seller, the applicable law
   /// and the currency below. "RU" | "UZ".

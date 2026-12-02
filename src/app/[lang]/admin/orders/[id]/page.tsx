@@ -224,6 +224,28 @@ export default async function AdminOrderDetailPage({
                   {order.customerEmail}
                 </dd>
               </div>
+              {/* The channel payment is actually agreed over, so it is a link:
+                  the point of collecting it is to write, and making that one
+                  click rather than a copy-paste is the whole value. Absent for
+                  a customer who did not leave one — say so rather than show an
+                  empty row, so nobody waits for a message that cannot come. */}
+              <div className="min-w-0">
+                <dt className="text-brown-400">Telegram</dt>
+                <dd className="mt-0.5 truncate text-brown-dark">
+                  {order.customerTelegram ? (
+                    <a
+                      href={`https://t.me/${order.customerTelegram}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-brand-600 underline underline-offset-2"
+                    >
+                      @{order.customerTelegram}
+                    </a>
+                  ) : (
+                    <span className="text-brown-400">не указан</span>
+                  )}
+                </dd>
+              </div>
               <div>
                 <dt className="text-brown-400">Аккаунт</dt>
                 <dd className="mt-0.5 text-brown-dark">
