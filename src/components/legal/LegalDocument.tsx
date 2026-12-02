@@ -132,10 +132,21 @@ export default function LegalDocument({
             <dl className="mt-4 grid gap-x-6 gap-y-2 text-[15px] leading-relaxed text-brown sm:grid-cols-[auto,1fr]">
               <dt className="font-semibold text-brown-dark">{labels.seller}</dt>
               <dd>{seller.fullName}</dd>
-              <dt className="font-semibold text-brown-dark">
-                {seller.taxIdLabel}
-              </dt>
-              <dd>{seller.taxId}</dd>
+              {/* Only when the number identifies the business. The Uzbek
+                  seller is a self-employed person whose tax number is their
+                  ПИНФЛ — the identifier on their passport record. A buyer
+                  cannot look anyone up by it, so printing it gives them no
+                  way to verify the seller and gives everyone else a number
+                  worth having. The certificate below is what identifies the
+                  registration, and it stays. */}
+              {!seller.taxIdIsPersonal && (
+                <>
+                  <dt className="font-semibold text-brown-dark">
+                    {seller.taxIdLabel}
+                  </dt>
+                  <dd>{seller.taxId}</dd>
+                </>
+              )}
               <dt className="font-semibold text-brown-dark">
                 {labels.registrationId}
               </dt>

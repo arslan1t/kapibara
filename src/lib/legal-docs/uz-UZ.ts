@@ -21,7 +21,7 @@ export const uzUZ: LegalBundle = {
         heading: "Umumiy qoidalar",
         clauses: [
           {
-            body: "Shaxsiy maʼlumotlar egasi — {seller}, {taxIdLabel} {taxId}, {registrationIdLabel} {registrationId}, {registeredOn} dan, keyingi oʻrinlarda «Operator». Siyosat Oʻzbekiston Respublikasining 02.07.2019-yildagi OʻRQ-547-son «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuniga muvofiq tuzilgan.",
+            body: "Shaxsiy maʼlumotlar egasi — {seller}, {registrationIdLabel} {registrationId}, {registeredOn} dan, keyingi oʻrinlarda «Operator». Siyosat Oʻzbekiston Respublikasining 02.07.2019-yildagi OʻRQ-547-son «Shaxsga doir maʼlumotlar toʻgʻrisida»gi Qonuniga muvofiq tuzilgan.",
           },
           {
             body: "Siyosat Operator {site} sayti tashrifchilaridan roʻyxatdan oʻtishda, buyurtma rasmiylashtirishda, qoʻllab-quvvatlashga murojaat qilishda va bildirishnomalarga obuna boʻlishda oladigan maʼlumotlarga taalluqli.",
@@ -188,7 +188,7 @@ export const uzUZ: LegalBundle = {
         heading: "Tomonlar va atamalar",
         clauses: [
           {
-            body: "Shartnoma {seller}, {taxIdLabel} {taxId}, keyingi oʻrinlarda «Sotuvchi», va {site} saytidan foydalanadigan har qanday shaxs, keyingi oʻrinlarda «Foydalanuvchi», oʻrtasida tuziladi.",
+            body: "Shartnoma {seller}, {registrationIdLabel} {registrationId}, keyingi oʻrinlarda «Sotuvchi», va {site} saytidan foydalanadigan har qanday shaxs, keyingi oʻrinlarda «Foydalanuvchi», oʻrtasida tuziladi.",
           },
           {
             body: "«Sayt» — {site} internet resursi va uning barcha sahifalari. «Tovar» — Foydalanuvchining individual buyurtmasi boʻyicha tayyorlanadigan shaxsiy bolalar kitobi.",
@@ -326,7 +326,7 @@ export const uzUZ: LegalBundle = {
         heading: "Umumiy qoidalar",
         clauses: [
           {
-            body: "Ushbu hujjat Oʻzbekiston Respublikasi Fuqarolik kodeksining 367-moddasiga muvofiq {seller}, {taxIdLabel} {taxId}, {registrationIdLabel} {registrationId}, {registeredOn} dan, keyingi oʻrinlarda «Sotuvchi», ning ommaviy ofertasi hisoblanadi.",
+            body: "Ushbu hujjat Oʻzbekiston Respublikasi Fuqarolik kodeksining 367-moddasiga muvofiq {seller}, {registrationIdLabel} {registrationId}, {registeredOn} dan, keyingi oʻrinlarda «Sotuvchi», ning ommaviy ofertasi hisoblanadi.",
           },
           {
             body: "Saytda buyurtma rasmiylashtirish Oʻzbekiston Respublikasi Fuqarolik kodeksining 369-moddasi maʼnosida ofertani aksept qilish deb eʼtirof etiladi va quyida bayon etilgan shartlarda shartnoma tuzilganini anglatadi.",
